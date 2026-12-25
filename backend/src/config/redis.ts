@@ -10,6 +10,7 @@ export function createRedisClient(forBullMQ = false): Redis {
     maxRetriesPerRequest: forBullMQ ? null : 3,
     enableReadyCheck: true,
     lazyConnect: false,
+    ...(env.REDIS_URL.startsWith('rediss://') ? { tls: {} } : {}),
   });
 
   client.on('error', (err) => {
