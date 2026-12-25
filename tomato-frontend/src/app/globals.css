@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand Palette — Tomato Red */
+  --color-tomato-50: #feeceb;
+  --color-tomato-100: #fcd6d4;
+  --color-tomato-200: #f8b0ac;
+  --color-tomato-300: #f3847f;
+  --color-tomato-400: #ec5a54;
+  --color-tomato-500: #e53935;
+  --color-tomato-600: #d32f2f;
+  --color-tomato-700: #b71c1c;
+  --color-tomato-800: #931717;
+  --color-tomato-900: #751515;
+
+  /* Neutrals */
+  --color-surface: #f9fafb;
+  --color-card: #ffffff;
+  --color-border: #e5e7eb;
+  --color-ink: #111827;
+  --color-muted: #6b7280;
+
+  /* Typography */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Radii & Elevation */
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px 0 rgb(17 24 39 / 0.05), 0 1px 3px 0 rgb(17 24 39 / 0.04);
+  --shadow-card-hover: 0 8px 24px -4px rgb(17 24 39 / 0.08), 0 2px 6px -1px rgb(17 24 39 / 0.04);
+  --shadow-floating: 0 12px 32px -4px rgb(17 24 39 / 0.14);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/* Subtle custom scrollbar for horizontal rails and sidebars */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  border-radius: 9999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: #9ca3af;
+}
+
+/* Hide scrollbars cleanly where appropriate (e.g. category rails) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Leaflet popup polish */
+.leaflet-container {
+  font-family: inherit;
+  z-index: 0;
+}
