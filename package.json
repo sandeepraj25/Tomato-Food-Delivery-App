@@ -1,0 +1,17 @@
+{
+  "name": "tomato-food-delivery-platform",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix tomato-frontend run dev",
+    "build": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix tomato-frontend run build",
+    "start": "npm --prefix backend run start",
+    "test": "npm --prefix backend test",
+    "test:unit": "npm --prefix backend exec -- vitest run tests/unit tests/evaluation",
+    "db:up": "docker compose -f backend/docker-compose.yml up -d",
+    "db:migrate": "npm --prefix backend run prisma:migrate",
+    "db:seed": "npm --prefix backend exec -- tsx scripts/seed.ts"
+  }
+}

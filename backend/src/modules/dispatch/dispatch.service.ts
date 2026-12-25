@@ -73,7 +73,17 @@ export async function dispatchOrder(
     return { status: 'NO_RIDERS' };
   }
 
-  const selected = candidates[0];
+  const candidateIds = candidates.map((c) => c.id);
+  const existingRiders = await prisma.rider.findMany({
+    where: { id: { in: candidateIds } },
+    select: { id: true },
+  });
+  const validRiderIds = new Set(existingRiders.map((r) => r.id));
+  const selected = candidates.find((c) => validRiderIds.has(c.id));
+  if (!selected) {
+    logger.warn({ orderId, attempt }, 'No persisted riders found for dispatch candidates');
+    return { status: 'NO_RIDERS' };
+  }
   const expiresAt = new Date(Date.now() + OFFER_TTL_MS);
 
   const createdOffer = await prisma.$transaction(async (tx) => {

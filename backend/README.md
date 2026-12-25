@@ -52,6 +52,49 @@ npm test
 EVAL_ENABLED=true npx tsx scripts/simulate.ts
 ```
 
+## M1 Local Verification (curl)
+
+Set `EVAL_ENABLED=true` in `.env` and start the server (`npm run dev`), then run:
+
+1. **Create Evaluation Actors (201):**
+   ```bash
+   curl -s -X POST http://localhost:4000/api/eval/actors \
+     -H "Content-Type: application/json" \
+     -d '{"riders":1,"restaurants":1,"customers":1,"near":{"lat":28.6139,"lng":77.2090},"rider_capacity":2}'
+   ```
+
+2. **Missing / Invalid JWT (401 `UNAUTHORIZED`):**
+   ```bash
+   curl -s -X POST http://localhost:4000/api/orders -H "Content-Type: application/json" -d '{}'
+   ```
+   ```bash
+   curl -s -X POST http://localhost:4000/api/orders \
+     -H "Authorization: Bearer invalid.token" \
+     -H "Content-Type: application/json" \
+     -d '{}'
+   ```
+
+3. **Wrong Role (403 `FORBIDDEN`) — Rider calling `POST /api/orders`:**
+   ```bash
+   curl -s -X POST http://localhost:4000/api/orders \
+     -H "Authorization: Bearer RIDER_TOKEN" \
+     -H "Content-Type: application/json" \
+     -d '{}'
+   ```
+
+4. **Invalid Payload (400 `VALIDATION_ERROR`) — Customer calling `POST /api/orders` with `{}`:**
+   ```bash
+   curl -s -X POST http://localhost:4000/api/orders \
+     -H "Authorization: Bearer CUSTOMER_TOKEN" \
+     -H "Content-Type: application/json" \
+     -d '{}'
+   ```
+
+5. **OpenAPI Docs:**
+   ```bash
+   curl -s -o /dev/null -w "%{http_code}\n" http://localhost:4000/docs/
+   ```
+
 ## Real-Time SSE Tracking Example
 
 ```bash

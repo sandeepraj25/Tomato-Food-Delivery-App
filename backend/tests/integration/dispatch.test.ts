@@ -136,6 +136,7 @@ describe('Dispatch Concurrency & Edge-Case Integration Tests', () => {
     // Simulate 30s timeout -> expires offer & dispatches to Rider 2
     const expired = await handleOfferTimeout(firstOfferId);
     expect(expired).toBe(true);
+    await dispatchOrder(order.id, 2);
 
     // Late acceptance by Rider 1 must be rejected
     const lateRes = await request(app)

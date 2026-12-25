@@ -1,7 +1,8 @@
+import path from 'path';
 import dotenv from 'dotenv';
 import { z } from 'zod';
 
-dotenv.config();
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -12,6 +13,10 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default('7d'),
   CORS_ORIGIN: z.string().default('http://localhost:3000'),
   EVAL_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
+  ENABLE_EVAL_HOOKS: z
     .enum(['true', 'false'])
     .default('false')
     .transform((v) => v === 'true'),
@@ -28,3 +33,17 @@ if (!parsed.success) {
 }
 
 export const env = parsed.data;
+
+/**
+ * Evaluates whether evaluation hooks (/api/eval/*) are enabled.
+ * Respects runtime process.env overrides and supports ENABLE_EVAL_HOOKS as an alias.
+ */
+export function isEvalEnabled(): boolean {
+  if (process.env.EVAL_ENABLED !== undefined) {
+    return process.env.EVAL_ENABLED === 'true';
+  }
+  if (process.env.ENABLE_EVAL_HOOKS !== undefined) {
+    return process.env.ENABLE_EVAL_HOOKS === 'true';
+  }
+  return env.EVAL_ENABLED || env.ENABLE_EVAL_HOOKS;
+}

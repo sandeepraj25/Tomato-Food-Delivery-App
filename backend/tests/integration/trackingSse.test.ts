@@ -135,7 +135,7 @@ describe('SSE Order Tracking Integration Tests', () => {
                 status: 'ACCEPTED',
               });
             }
-            if (buf.includes('event: status')) {
+            if (buf.includes('event: status') && buf.includes('ACCEPTED')) {
               req.destroy();
               resolve(buf);
             }

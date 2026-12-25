@@ -34,7 +34,7 @@ export function authenticate(req: Request, _res: Response, next: NextFunction): 
     };
     next();
   } catch {
-    next(new AppError('Invalid or expired authentication token', 401, 'INVALID_TOKEN'));
+    next(new AppError('Invalid or expired authentication token', 401, 'UNAUTHORIZED'));
   }
 }
 
