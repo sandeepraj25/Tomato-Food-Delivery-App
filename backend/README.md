@@ -2,6 +2,31 @@
 
 Production-oriented modular monolith backend built with **Node.js, Express, TypeScript, PostgreSQL, Prisma, Redis (GEO + Pub/Sub), and BullMQ**.
 
+## Live Deployments
+
+- **Frontend (Vercel):** https://tomato-food-delivery-app-five-mu.vercel.app
+- **Backend API (Render):** https://tomato-backend-8wcp.onrender.com
+- **Health Check:** https://tomato-backend-8wcp.onrender.com/health
+- **OpenAPI / Swagger UI:** https://tomato-backend-8wcp.onrender.com/docs
+
+## Environment Variables
+
+Configure these variables in `.env` (or in your Render dashboard):
+
+| Variable | Required | Default | Purpose |
+|---|---|---|---|
+| `DATABASE_URL` | Yes | — | PostgreSQL connection string (Neon/local) |
+| `REDIS_URL` | Yes | — | Redis connection string (`rediss://...` for Upstash TLS) |
+| `JWT_SECRET` | Yes | — | JWT signing secret (min 16 chars) |
+| `JWT_EXPIRES_IN` | No | `7d` | JWT token expiration |
+| `PORT` | No | `4000` | HTTP server port (`process.env.PORT` on Render) |
+| `NODE_ENV` | No | `development` | `development` \| `test` \| `production` |
+| `CORS_ORIGIN` | No | `http://localhost:3000` | Comma-separated allowed origins (include Vercel URL) |
+| `EVAL_ENABLED` | No | `false` | Set `true` to enable `POST /api/eval/actors` (`ENABLE_EVAL_HOOKS` also supported as alias) |
+| `PAYMENT_WEBHOOK_SECRET` | No | `whsec_aiopen_r2_test` | HMAC-SHA256 secret for `POST /api/payments/webhook` |
+| `LLM_API_KEY` | No | `""` | Optional OpenAI-compatible key for `POST /api/support/ask` (falls back safely when empty) |
+| `LLM_MODEL` | No | `gpt-4o-mini` | LLM model name for AI support |
+
 ## Features
 
 - **JWT Auth & RBAC (`CUSTOMER`, `RESTAURANT`, `RIDER`, `ADMIN`)**
