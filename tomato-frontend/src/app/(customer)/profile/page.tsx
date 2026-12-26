@@ -184,7 +184,8 @@ export default function ProfilePage() {
                 <ChevronRight className="h-4 w-4 text-gray-400" />
               </Link>
               <Link
-                href="/support"
+                href="/orders"
+                prefetch={false}
                 className="flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
               >
                 <span className="flex items-center gap-2.5">

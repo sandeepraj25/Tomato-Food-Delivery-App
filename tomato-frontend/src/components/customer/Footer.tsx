@@ -47,7 +47,7 @@ export async function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/support" className="transition hover:text-tomato-600">
+                <Link href="/orders" prefetch={false} className="transition hover:text-tomato-600">
                   Help & Support
                 </Link>
               </li>
@@ -68,12 +68,12 @@ export async function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/admin/dashboard" className="transition hover:text-tomato-600">
+                <Link href="/admin/dashboard" prefetch={false} className="transition hover:text-tomato-600">
                   Super Admin Dashboard
                 </Link>
               </li>
               <li>
-                <Link href="/support/chat" className="transition hover:text-tomato-600">
+                <Link href="/orders" prefetch={false} className="transition hover:text-tomato-600">
                   AI Support Chat
                 </Link>
               </li>

@@ -81,7 +81,8 @@ export default function Navbar() {
               Orders
             </Link>
             <Link
-              href="/support"
+              href="/orders"
+              prefetch={false}
               className="text-sm font-medium text-gray-700 transition hover:text-tomato-600"
             >
               Support
@@ -134,7 +135,8 @@ export default function Navbar() {
                           My Orders
                         </Link>
                         <Link
-                          href="/support"
+                          href="/orders"
+                          prefetch={false}
                           onClick={() => setAccountMenuOpen(false)}
                           className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-50"
                         >
@@ -165,6 +167,7 @@ export default function Navbar() {
                         </Link>
                         <Link
                           href="/admin/dashboard"
+                          prefetch={false}
                           onClick={() => setAccountMenuOpen(false)}
                           className="flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50"
                         >
@@ -273,7 +276,8 @@ export default function Navbar() {
                 Profile & Addresses
               </Link>
               <Link
-                href="/support"
+                href="/orders"
+                prefetch={false}
                 onClick={() => setMobileMenuOpen(false)}
                 className="rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
               >
