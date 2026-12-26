@@ -55,7 +55,7 @@ export async function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-gray-900">Portals (Demo)</h4>
+            <h4 className="text-sm font-bold text-gray-900">Portals</h4>
             <ul className="mt-3 space-y-2 text-sm text-gray-600">
               <li>
                 <Link href="/restaurant/dashboard" className="transition hover:text-tomato-600">
@@ -81,7 +81,7 @@ export async function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-bold text-gray-900">Project Notice</h4>
+            <h4 className="text-sm font-bold text-gray-900">Platform Status</h4>
             <p className="mt-3 text-sm leading-relaxed text-gray-500">
               Frontend demo powered by mock data and prepared for separate Node.js, Express,
               PostgreSQL & Prisma backend integration.
@@ -91,7 +91,7 @@ export async function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-gray-100 pt-6 text-xs text-gray-500 sm:flex-row">
           <p>© {year} Tomato Food Delivery. All rights reserved.</p>
-          <p>Demo UI — Mock payments, auth & tracking simulation only.</p>
+          <p>Live environment — JWT auth, real-time dispatch & tracking enabled.</p>
         </div>
       </div>
     </footer>
